@@ -4,6 +4,8 @@ Paste a list of CINs and LLPINs to see what each one means.
 
 **Live page:** https://nithya-shree10.github.io/cin-checker/
 
+**Tests:** https://nithya-shree10.github.io/cin-checker/tests.html
+
 ## What it does
 - Shows each number as Valid, Check this or Invalid, with the reason
 - Decodes listing status, state, year and company type from a CIN
@@ -14,12 +16,13 @@ Paste a list of CINs and LLPINs to see what each one means.
 ## Files
 - `checker.js`: the rules that check one number
 - `index.html`: the page people use
+- `tests.html`: tests for the rules in `checker.js`
 - `RULES.md`: the rules in plain words
 
 ## Limits
 - It checks the format only, not whether the company or LLP exists
 - The state and company type codes have not been verified against official MCA material
-- Only the first 500 entries are shown
+- All entries are checked, but valid results after the first 500 are not shown
 
 ## A decision I made
-(Write here, in your own words, why you added "Check this".)
+I chose "Check this" because it is a label that explains in detail what looks unusual and why.
