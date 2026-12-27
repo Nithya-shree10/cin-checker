@@ -1,24 +1,28 @@
 const TYPES = {
   PTC: "Private limited company", PLC: "Public limited company",
-  OPC: "One person company", NPL: "Not-for-profit (licensed) company",
+  OPC: "One person company", NPL: "Not-for-profit (Section 8) company",
   FTC: "Private subsidiary of a foreign company",
+  FLC: "Public subsidiary of a foreign company",
   GOI: "Central government company", SGC: "State government company",
-  FLC: "Public financial lease company",
-  GAP: "Public general association", GAT: "Private general association",
+  GAP: "Public company limited by guarantee",
+  GAT: "Private company limited by guarantee",
   ULL: "Public unlimited company", ULT: "Private unlimited company"
 };
 
+// These are Registrar of Companies codes, so some states have more than one
 const STATES = {
   AN: "Andaman and Nicobar Islands", AP: "Andhra Pradesh", AR: "Arunachal Pradesh",
-  AS: "Assam", BR: "Bihar", CH: "Chandigarh", CG: "Chhattisgarh", CT: "Chhattisgarh",
-  DD: "Daman and Diu", DL: "Delhi", DN: "Dadra and Nagar Haveli", GA: "Goa",
-  GJ: "Gujarat", HP: "Himachal Pradesh", HR: "Haryana", JH: "Jharkhand",
-  JK: "Jammu and Kashmir", KA: "Karnataka", KL: "Kerala", LA: "Ladakh",
-  LD: "Lakshadweep", MH: "Maharashtra", ML: "Meghalaya", MN: "Manipur",
-  MP: "Madhya Pradesh", MZ: "Mizoram", NL: "Nagaland", OD: "Odisha", OR: "Odisha",
-  PB: "Punjab", PY: "Puducherry", RJ: "Rajasthan", SK: "Sikkim", TG: "Telangana",
-  TS: "Telangana", TN: "Tamil Nadu", TR: "Tripura", UP: "Uttar Pradesh",
-  UR: "Uttarakhand", UT: "Uttarakhand", WB: "West Bengal"
+  AS: "Assam", BR: "Bihar", CH: "Chandigarh", CT: "Chhattisgarh",
+  DD: "Daman and Diu", DL: "Delhi", DC: "Delhi", DN: "Dadra and Nagar Haveli",
+  GA: "Goa", GJ: "Gujarat", HP: "Himachal Pradesh", HR: "Haryana", JH: "Jharkhand",
+  JK: "Jammu and Kashmir", KA: "Karnataka", KL: "Kerala", LH: "Ladakh",
+  LD: "Lakshadweep", MH: "Maharashtra", PN: "Maharashtra", MR: "Maharashtra",
+  ME: "Maharashtra", ML: "Meghalaya", MN: "Manipur", MP: "Madhya Pradesh",
+  MZ: "Mizoram", NL: "Nagaland", OD: "Odisha", OR: "Odisha", PB: "Punjab",
+  PY: "Puducherry", RJ: "Rajasthan", SK: "Sikkim", TG: "Telangana",
+  TS: "Telangana", TN: "Tamil Nadu", TZ: "Tamil Nadu", TR: "Tripura",
+  UP: "Uttar Pradesh", UW: "Uttar Pradesh", UR: "Uttarakhand",
+  UT: "Uttarakhand", WB: "West Bengal", WR: "West Bengal"
 };
 
 function checkNumber(input) {
