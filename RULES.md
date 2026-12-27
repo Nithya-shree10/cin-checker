@@ -27,6 +27,6 @@ MH ML MN MP MZ NL OD OR PB PY RJ SK TG TS TN TR UP UR UT WB
 State, year and listing status are not part of the number.
 
 ## Check this
-- Listed (L) with a private type: PTC, OPC, ULT or GAT
+- Listed (L) with a private type: PTC, OPC, ULT, GAT or FTC
 - OPC with a year before 2014
 - Registration number 000000
