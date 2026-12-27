@@ -27,6 +27,7 @@
   dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 10px 0 0; }
   dt { font-size: .8rem; color: #526074; }
   dd { margin: 0; }
+  .card p { margin: 10px 0 0; }
   ul { margin: 8px 0 0; padding-left: 20px; }
   footer { font-size: .85rem; color: #526074; margin-top: 24px; }
 </style>
@@ -84,19 +85,22 @@
 
       if (r.kind) {
         const llp = r.kind === "LLP";
-        const missing = "Not part of an LLPIN";
         const list = add(card, "dl");
-        [
-          ["Company or LLP", r.kind],
-          ["Listing", llp ? missing : r.listed],
-          ["State", llp ? missing : r.state],
-          ["Year of incorporation", llp ? missing : r.year],
-          ["Type", llp ? "Limited liability partnership" : r.type]
-        ].forEach(([label, value]) => {
+        const fields = llp
+          ? [["Company or LLP", "LLP"], ["Type", "Limited liability partnership"]]
+          : [
+              ["Company or LLP", r.kind],
+              ["Listing", r.listed],
+              ["State", r.state],
+              ["Year of incorporation", r.year],
+              ["Type", r.type]
+            ];
+        fields.forEach(([label, value]) => {
           const item = add(list, "div");
           add(item, "dt", label);
           add(item, "dd", value);
         });
+        if (llp) add(card, "p", "An LLPIN doesn't show state, year or listing status.");
       }
 
       if (r.notes.length) {
