@@ -42,7 +42,7 @@ function checkNumber(input) {
   const year = value.slice(8, 12);
   const type = value.slice(12, 15);
   const reg = value.slice(15);
-    const errors = [];
+  const errors = [];
 
   if (!/^[LU]$/.test(listing)) errors.push(`Character 1 must be L or U, not "${listing}".`);
   if (!/^\d{5}$/.test(industry)) errors.push(`Characters 2-6 must be digits, not "${industry}".`);
@@ -60,7 +60,6 @@ function checkNumber(input) {
   if (errors.length) return { value, status: "Invalid", notes: errors };
 
   const warnings = [];
-  
   if (listing === "L" && ["PTC", "OPC", "ULT", "GAT", "FTC"].includes(type)) {
     warnings.push("Marked as listed, but this is a private company type.");
   }
