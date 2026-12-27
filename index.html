@@ -68,7 +68,10 @@
 
   function run() {
     results.textContent = "";
-    const lines = box.value.split("\n").map(s => s.trim()).filter(Boolean);
+        const lines = box.value
+      .split(/[\n,;\t]+/)
+      .map(s => s.trim().replace(/^\d+[.)]\s*/, ""))
+      .filter(s => s && !/^(cin|llpin)$/i.test(s));
     if (!lines.length) {
       summary.textContent = "Nothing to check yet. Paste at least one number above.";
       return;
