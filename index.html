@@ -14,7 +14,9 @@
   button { font: inherit; padding: 10px 18px; border-radius: 8px; border: 1px solid #1d4ed8; cursor: pointer; background: #fff; color: #1d4ed8; }
   button.main { background: #1d4ed8; color: #fff; }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
-  #summary { font-weight: 600; margin-bottom: 12px; }
+  #onlyProblems { width: 18px; height: 18px; vertical-align: middle; margin: 0 6px 0 0; }
+  #onlyProblems:checked ~ #results .valid { display: none; }
+  #summary { font-weight: 600; margin: 12px 0; }
   .card { background: #fff; border: 1px solid #dde2ea; border-left: 6px solid; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
   .valid { border-left-color: #15803d; }
   .check { border-left-color: #b45309; }
@@ -46,6 +48,8 @@
     <button id="clearBtn">Clear</button>
   </div>
 
+  <input type="checkbox" id="onlyProblems">
+  <label for="onlyProblems">Show only problems</label>
   <div id="summary" aria-live="polite"></div>
   <div id="results"></div>
 
