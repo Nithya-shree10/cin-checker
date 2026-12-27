@@ -21,7 +21,7 @@ Paste a list of CINs and LLPINs to see what each one means.
 
 ## Limits
 - It checks the format only, not whether the company or LLP exists
-- The state and company type codes have not been verified against official MCA material
+- State and company type codes come from the FalconEbiz CIN guide, not an official MCA list
 - All entries are checked, but valid results after the first 500 are not shown
 
 ## A decision I made
