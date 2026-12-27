@@ -53,8 +53,9 @@ function checkNumber(input) {
   if (!TYPES[type]) errors.push(`Characters 13-15: "${type}" is not a known company type.`);
   if (!/^\d{6}$/.test(reg)) errors.push(`Characters 16-21 must be digits, not "${reg}".`);
 
-  if (errors.length) return { value, status: "Invalid", notes: errors };
-
+    if (/O/.test(industry + year + reg)) {
+    errors.push("It looks like the letter O was typed where the number 0 should be.");
+  }
   const warnings = [];
   if (listing === "L" && ["PTC", "OPC", "ULT", "GAT", "FTC"].includes(type)) {
     warnings.push("Marked as listed, but this is a private company type.");
