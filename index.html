@@ -87,8 +87,13 @@
     checked.forEach(r => times[r.value] = (times[r.value] || 0) + 1);
 
     const counts = { "Valid": 0, "Check this": 0, "Invalid": 0 };
-    checked.slice(0, LIMIT).forEach(r => {
+    let hidden = 0;
+    checked.forEach((r, i) => {
       counts[r.status]++;
+      if (i >= LIMIT && r.status === "Valid") {
+        hidden++;
+        return;
+      }
       const cls = r.status === "Check this" ? "check" : r.status.toLowerCase();
       const card = add(results, "article", "", "card " + cls);
       add(card, "div", r.value, "number");
@@ -125,7 +130,7 @@
 
     summary.textContent =
       `${counts["Valid"]} valid, ${counts["Check this"]} to check, ${counts["Invalid"]} invalid` +
-      (lines.length > LIMIT ? `. Showing the first ${LIMIT} of ${lines.length} lines; check the rest separately.` : "");
+      (hidden ? `. All ${lines.length} entries were checked. ${hidden} valid results after the first ${LIMIT} entries are not shown.` : "");
   }
 
   document.getElementById("checkBtn").onclick = run;
