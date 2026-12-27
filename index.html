@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIN and LLPIN Checker</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #f6f7f9; color: #17202e; line-height: 1.5; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px; }
+  h1 { margin: 0 0 4px; font-size: 1.8rem; }
+  p { margin: 0 0 16px; color: #526074; }
+  textarea { width: 100%; min-height: 160px; padding: 12px; font: 1rem ui-monospace, monospace; border: 1px solid #c5ccd6; border-radius: 8px; resize: vertical; }
+  button { font: inherit; padding: 10px 18px; border-radius: 8px; border: 1px solid #1d4ed8; cursor: pointer; background: #fff; color: #1d4ed8; }
+  button.main { background: #1d4ed8; color: #fff; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
+  #summary { font-weight: 600; margin-bottom: 12px; }
+  .card { background: #fff; border: 1px solid #dde2ea; border-left: 6px solid; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+  .valid { border-left-color: #15803d; }
+  .check { border-left-color: #b45309; }
+  .invalid { border-left-color: #b91c1c; }
+  .number { font-family: ui-monospace, monospace; font-weight: 700; overflow-wrap: anywhere; }
+  .status { font-weight: 700; }
+  .valid .status { color: #15803d; }
+  .check .status { color: #b45309; }
+  .invalid .status { color: #b91c1c; }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 10px 0 0; }
+  dt { font-size: .8rem; color: #526074; }
+  dd { margin: 0; }
+  ul { margin: 8px 0 0; padding-left: 20px; }
+  footer { font-size: .85rem; color: #526074; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>CIN and LLPIN Checker</h1>
+  <p>Paste company CINs or LLPINs, one per line, to see what each one means.</p>
+
+  <label for="input">Numbers to check</label>
+  <textarea id="input" spellcheck="false" placeholder="L17110MH1973PLC019786&#10;AAA-1234"></textarea>
+  <div class="actions">
+    <button class="main" id="checkBtn">Check numbers</button>
+    <button id="exampleBtn">Try an example</button>
+    <button id="clearBtn">Clear</button>
+  </div>
+
+  <div id="summary" aria-live="polite"></div>
+  <div id="results"></div>
+
+  <footer>This checks the format only. It does not confirm that a company or LLP exists. Your numbers stay in your browser.</footer>
+</main>
+
+<script src="checker.js"></script>
+<script>
+  const box = document.getElementById("input");
+  const summary = document.getElementById("summary");
+  const results = document.getElementById("results");
+  const LIMIT = 500;
+
+  function add(parent, tag, text, className) {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (className) el.className = className;
+    parent.appendChild(el);
+    return el;
+  }
+
+  function run() {
+    results.textContent = "";
+    const lines = box.value.split("\n").map(s => s.trim()).filter(Boolean);
+    if (!lines.length) {
+      summary.textContent = "Nothing to check yet. Paste at least one number above.";
+      return;
+    }
+
+    const counts = { "Valid": 0, "Check this": 0, "Invalid": 0 };
+    lines.slice(0, LIMIT).forEach(line => {
+      const r = checkNumber(line);
+      counts[r.status]++;
+      const cls = r.status === "Check this" ? "check" : r.status.toLowerCase();
+      const card = add(results, "article", "", "card " + cls);
+      add(card, "div", r.value, "number");
+      add(card, "div", r.status, "status");
+
+      if (r.kind) {
+        const llp = r.kind === "LLP";
+        const missing = "Not part of an LLPIN";
+        const list = add(card, "dl");
+        [
+          ["Company or LLP", r.kind],
+          ["Listing", llp ? missing : r.listed],
+          ["State", llp ? missing : r.state],
+          ["Year of incorporation", llp ? missing : r.year],
+          ["Type", llp ? "Limited liability partnership" : r.type]
+        ].forEach(([label, value]) => {
+          const item = add(list, "div");
+          add(item, "dt", label);
+          add(item, "dd", value);
+        });
+      }
+
+      if (r.notes.length) {
+        const ul = add(card, "ul");
+        r.notes.forEach(note => add(ul, "li", note));
+      }
+    });
+
+    summary.textContent =
+      `${counts["Valid"]} valid, ${counts["Check this"]} to check, ${counts["Invalid"]} invalid` +
+      (lines.length > LIMIT ? `. Showing the first ${LIMIT} of ${lines.length} lines; check the rest separately.` : "");
+  }
+
+  document.getElementById("checkBtn").onclick = run;
+  document.getElementById("exampleBtn").onclick = () => {
+    box.value = "L17110MH1973PLC019786\nL17110MH1973PTC019786\nAAA-1234\nU72200KA2015PTC12345";
+    run();
+  };
+  document.getElementById("clearBtn").onclick = () => {
+    box.value = "";
+    results.textContent = "";
+    summary.textContent = "";
+    box.focus();
+  };
+</script>
+</body>
+</html>
