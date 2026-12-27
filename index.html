@@ -24,6 +24,7 @@
   .valid .status { color: #15803d; }
   .check .status { color: #b45309; }
   .invalid .status { color: #b91c1c; }
+  .repeat { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 4px; background: #e8edf5; font-size: .85rem; }
   dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 10px 0 0; }
   dt { font-size: .8rem; color: #526074; }
   dd { margin: 0; }
@@ -68,7 +69,7 @@
 
   function run() {
     results.textContent = "";
-        const lines = box.value
+    const lines = box.value
       .split(/[\n,;\t]+/)
       .map(s => s.trim().replace(/^\d+[.)]\s*/, ""))
       .filter(s => s && !/^(cin|llpin)$/i.test(s));
@@ -77,14 +78,20 @@
       return;
     }
 
+    const checked = lines.map(checkNumber);
+    const times = {};
+    checked.forEach(r => times[r.value] = (times[r.value] || 0) + 1);
+
     const counts = { "Valid": 0, "Check this": 0, "Invalid": 0 };
-    lines.slice(0, LIMIT).forEach(line => {
-      const r = checkNumber(line);
+    checked.slice(0, LIMIT).forEach(r => {
       counts[r.status]++;
       const cls = r.status === "Check this" ? "check" : r.status.toLowerCase();
       const card = add(results, "article", "", "card " + cls);
       add(card, "div", r.value, "number");
       add(card, "div", r.status, "status");
+      if (times[r.value] > 1) {
+        add(card, "div", `Repeated in your list: appears ${times[r.value]} times`, "repeat");
+      }
 
       if (r.kind) {
         const llp = r.kind === "LLP";
